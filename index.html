@@ -1,0 +1,1559 @@
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) => {
+  res.send('Bot is 24/7 Alive!');
+});
+
+app.listen(port, () => {
+  console.log(`Keep-alive server running on port ${port}`);
+});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEAST CHAT | Founder: Manshu Kumar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060913;
+      color: #f1f5f9;
+      overflow: hidden;
+    }
+    .brand-font {
+      font-family: 'Orbitron', sans-serif;
+    }
+    .neon-cyan-glow {
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.22), inset 0 0 12px rgba(6, 182, 212, 0.1);
+    }
+    .orb-glow {
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 60%, #0f172a 100%);
+      box-shadow: 0 0 45px rgba(14, 165, 233, 0.45), 0 0 90px rgba(56, 189, 248, 0.2);
+    }
+    .upgrade-pulse {
+      animation: pulseGlow 2.2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(245, 158, 11, 0.55), 0 0 32px rgba(244, 63, 94, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.9), 0 0 50px rgba(244, 63, 94, 0.6); }
+    }
+    @keyframes bannerShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .ny2027-banner {
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #ec4899, #8b5cf6, #06b6d4, #f59e0b);
+      background-size: 300% 300%;
+      animation: bannerShimmer 6s ease infinite;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #pdfPrintArea, #pdfPrintArea * { visibility: visible; }
+      #pdfPrintArea { position: fixed; left: 0; top: 0; width: 100%; padding: 24px; color: #000 !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col bg-[#060913] text-slate-100 select-none">
+
+  <!-- TOP MOST HAPPY NEW YEAR 2027 BANNER -->
+  <div class="w-full ny2027-banner py-1.5 px-4 text-center shrink-0 z-50 shadow-lg border-b border-white/25 flex items-center justify-center gap-3">
+    <span class="brand-font text-xs sm:text-sm md:text-base font-extrabold tracking-widest text-white drop-shadow">
+      🎉 HAPPY NEW YEAR 2027 🎉
+    </span>
+    <button onclick="launchCrackersShow(10000)" class="px-2.5 py-0.5 rounded-full bg-slate-950/75 hover:bg-slate-950 text-amber-300 border border-amber-300/50 text-[11px] font-bold cursor-pointer transition shadow">
+      🎆 Burst Crackers
+    </button>
+  </div>
+
+  <!-- FULLSCREEN CRACKERS / FIREWORKS CANVAS -->
+  <canvas id="crackersCanvas" class="fixed inset-0 w-screen h-screen pointer-events-none z-50 hidden"></canvas>
+
+  <!-- APP SHELL BELOW TOP BANNER -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-30 hidden md:hidden"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-64 bg-[#080d1a] border-r border-cyan-500/20 flex flex-col justify-between p-4 transform -translate-x-full md:translate-x-0 transition-transform duration-200">
+      <div>
+        <!-- Sidebar Brand Header -->
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 shrink-0">
+            <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-font text-base font-extrabold tracking-wider bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-400 bg-clip-text text-transparent">
+              BEAST CHAT
+            </h1>
+            <p class="text-[10px] text-cyan-400/80 uppercase tracking-wider">Next-Gen AI Engine</p>
+          </div>
+        </div>
+
+        <!-- + New Chat Button -->
+        <button onclick="resetChat()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition cursor-pointer mb-5">
+          <span>+</span> New Chat
+        </button>
+
+        <!-- AI TOOLS LIST -->
+        <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 px-2 mb-2">
+          AI TOOLS & PACKS
+        </div>
+        <nav class="space-y-1.5" id="sidebarNav">
+          <button onclick="selectTool('general', 'General Chat')" id="nav-general" class="tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 transition cursor-pointer">
+            <span class="flex items-center gap-2">⚡ General Chat</span>
+            <span class="text-[10px] text-emerald-400 font-bold">FREE</span>
+          </button>
+
+          <button onclick="selectTool('image', 'Image Studio (Gen & Edit AI)')" id="nav-image" class="tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800/70 border border-transparent transition cursor-pointer">
+            <span class="flex items-center gap-2">🎨 Image Studio</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">AI GEN/EDIT</span>
+          </button>
+
+          <button onclick="selectTool('study', 'Maths & Science (All Classes)')" id="nav-study" class="tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800/70 border border-transparent transition cursor-pointer">
+            <span class="flex items-center gap-2">📚 Maths & Science</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">₹2</span>
+          </button>
+
+          <button onclick="selectTool('pdf', 'Smart Beast PDF')" id="nav-pdf" class="tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800/70 border border-transparent transition cursor-pointer">
+            <span class="flex items-center gap-2">📄 Smart Beast PDF</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">₹10</span>
+          </button>
+
+          <button onclick="selectTool('coding', 'Coding Assistant')" id="nav-coding" class="tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800/70 border border-transparent transition cursor-pointer">
+            <span class="flex items-center gap-2">💻 Coding Assistant</span>
+          </button>
+
+          <button onclick="selectTool('gaming', 'Gaming Hub & Strategy')" id="nav-gaming" class="tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800/70 border border-transparent transition cursor-pointer">
+            <span class="flex items-center gap-2">🎮 Gaming Hub</span>
+          </button>
+
+          <!-- CRACKERS SIDEBAR OPTION -->
+          <button onclick="launchCrackersShow(10000)" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500/20 to-rose-500/20 hover:from-amber-500/30 hover:to-rose-500/30 text-amber-300 border border-amber-400/40 transition cursor-pointer">
+            <span class="flex items-center gap-2">🎆 Crackers Show</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 font-extrabold">PLAY</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom User Account Card -->
+      <div class="space-y-2.5">
+        <div id="sidebarAccountCard" onclick="openAuthModal()" class="p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-cyan-500/25 flex items-center justify-between gap-2 cursor-pointer transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarAvatar" class="w-9 h-9 rounded-full bg-slate-800 border border-cyan-500/40 flex items-center justify-center text-sm font-extrabold text-cyan-300 shrink-0">
+              👤
+            </div>
+            <div class="truncate">
+              <div id="sidebarUserName" class="text-xs font-bold text-white truncate">Guest User</div>
+              <div id="sidebarUserSub" class="text-[10px] text-cyan-400/90 truncate">Click to Sign In</div>
+            </div>
+          </div>
+          <span id="sidebarAuthTag" class="px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[10px] font-bold shrink-0">
+            Login
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE AREA -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#0c192c] via-[#060913] to-[#04060c]">
+
+      <!-- TOP BAR -->
+      <header class="h-14 px-4 md:px-6 border-b border-cyan-500/15 flex items-center justify-between gap-2 shrink-0 bg-[#060913]/80 backdrop-blur-md">
+        <!-- Left: Mobile Menu + Active Mode + Live Clock Pill -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300">
+            ☰
+          </button>
+          <span id="headerModeTitle" class="font-bold text-sm md:text-base text-white">General Chat</span>
+
+          <!-- Real-Time Watch Pill -->
+          <div class="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/95 border border-cyan-500/35 neon-cyan-glow">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span id="liveClock" class="brand-font text-xs font-bold text-cyan-300 tracking-wider">00:00:00 PM</span>
+            <span class="text-slate-600 text-xs">|</span>
+            <span id="liveDate" class="text-[11px] text-slate-300">Thu, 3 Dec, 2026</span>
+          </div>
+        </div>
+
+        <!-- Right: Crackers Button + User Login Profile Pill + Founder Badge -->
+        <div class="flex items-center gap-2">
+          <!-- Crackers Trigger Button -->
+          <button onclick="launchCrackersShow(10000)" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-rose-500/20 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/50 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer shadow">
+            <span>🎆</span>
+            <span>Crackers</span>
+          </button>
+
+          <button id="topLoginBtn" onclick="openAuthModal()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-cyan-400/50 text-cyan-300 text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow">
+            <span id="topLoginAvatar" class="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center text-[11px]">🔐</span>
+            <span id="topLoginText">Sign In</span>
+          </button>
+
+          <!-- Founder Badge -->
+          <div class="hidden sm:flex items-center gap-2 bg-slate-900/95 border border-amber-500/40 px-3 py-1 rounded-full shadow">
+            <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-extrabold text-[11px]">
+              MK
+            </div>
+            <div class="leading-none">
+              <div class="text-xs font-bold text-white">Manshu Kumar</div>
+              <div class="text-[9px] font-bold uppercase tracking-widest text-amber-400 mt-0.5">FOUNDER</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CENTER STAGE: HERO SCREEN + CHAT MESSAGES -->
+      <main id="chatScrollArea" class="flex-1 overflow-y-auto px-4 md:px-10 py-6 flex flex-col items-center">
+
+        <!-- HERO EMPTY STATE -->
+        <div id="heroSection" class="my-auto max-w-2xl w-full flex flex-col items-center text-center space-y-5 py-4">
+          <div class="relative">
+            <div class="w-20 h-20 rounded-full orb-glow flex items-center justify-center">
+              <span class="brand-font text-2xl font-extrabold text-white drop-shadow">B</span>
+            </div>
+            <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-md bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shadow">
+              ⚡
+            </span>
+          </div>
+
+          <div>
+            <h2 id="heroGreetingTitle" class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
+              What can you create with <span class="brand-font bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">BEAST CHAT?</span>
+            </h2>
+            <p class="text-xs md:text-sm text-slate-400 mt-2">
+              Your AI assistant. Think beyond. Create & edit images without limits.
+            </p>
+          </div>
+
+          <!-- Quick Action Chips -->
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button onclick="launchCrackersShow(10000)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-rose-500/20 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/60 text-xs text-amber-200 font-extrabold transition cursor-pointer shadow">
+              🎆 Fire Crackers (10s)
+            </button>
+            <button onclick="quickPrompt('image', 'Futuristic glowing cyber lion in neon Mumbai night, ultra detailed 4K')" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-xs text-cyan-200 font-semibold transition cursor-pointer">
+              🎨 Generate AI Image
+            </button>
+            <button onclick="triggerPhotoUploadForEdit()" class="px-3.5 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-xs text-purple-200 font-semibold transition cursor-pointer">
+              ✏️ Upload & Edit Photo
+            </button>
+            <button onclick="quickPrompt('study', 'Class 10 Maths Trigonometry ke important formulas samjhao')" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-xs text-slate-200 transition cursor-pointer">
+              📚 Maths & Science (₹2)
+            </button>
+            <button onclick="quickPrompt('pdf', 'Photosynthesis ke complete exam notes banao')" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-xs text-slate-200 transition cursor-pointer">
+              📄 Smart Beast PDF (₹10)
+            </button>
+            <button onclick="quickPrompt('coding', 'HTML aur CSS se ek neon button ka code likho')" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-xs text-slate-200 transition cursor-pointer">
+              💻 Write code
+            </button>
+            <button onclick="quickPrompt('gaming', 'BGMI / Free Fire pro sensitivity aur strategy tips do')" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-xs text-slate-200 transition cursor-pointer">
+              🎮 Gaming help
+            </button>
+          </div>
+
+          <!-- Welcome Bubble Card -->
+          <div class="w-full bg-slate-900/80 border border-cyan-500/20 rounded-2xl p-4 text-left text-xs md:text-sm text-slate-300 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div id="heroWelcomeText">
+              👋 <strong class="text-cyan-300">Namaste! Main BEAST CHAT AI hoon.</strong> Apni class, role aur profile setup karke personalized AI experience paayein.
+            </div>
+            <button id="heroLoginBtn" onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-extrabold text-xs shrink-0 transition cursor-pointer">
+              Create Profile / Login →
+            </button>
+          </div>
+        </div>
+
+        <!-- DYNAMIC CHAT MESSAGES CONTAINER -->
+        <div id="messagesContainer" class="hidden max-w-3xl w-full space-y-4 pb-4"></div>
+      </main>
+
+      <!-- BOTTOM COMPOSER BAR -->
+      <div class="px-4 md:px-10 pb-3 pt-2 shrink-0">
+        <div class="max-w-3xl mx-auto">
+
+          <!-- HIDDEN FILE INPUT FOR IMAGE EDITING -->
+          <input type="file" id="imageUploadInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+
+          <!-- IMAGE STUDIO TOOLBAR -->
+          <div id="imageStudioControls" class="hidden mb-2 px-3 py-2 rounded-xl bg-slate-900/95 border border-cyan-500/30 flex items-center justify-between gap-2 flex-wrap text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-cyan-300">🎨 Image Studio:</span>
+              <select id="imageAspectRatio" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-[11px] focus:outline-none">
+                <option value="1:1">1:1 Square</option>
+                <option value="16:9">16:9 Landscape</option>
+                <option value="9:16">9:16 Portrait</option>
+              </select>
+              <select id="imageStylePreset" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-[11px] focus:outline-none">
+                <option value="ultra detailed, realistic 4k masterpiece">Style: Realistic 4K</option>
+                <option value="cyberpunk neon glowing futuristic sci-fi art">Style: Cyberpunk Neon</option>
+                <option value="3d octane render, pixar unreal engine 5 style">Style: 3D Render</option>
+                <option value="vibrant anime illustration, makoto shinkai style">Style: Anime Art</option>
+                <option value="dramatic cinematic lighting, movie still">Style: Cinematic</option>
+              </select>
+            </div>
+            <button type="button" onclick="triggerPhotoUploadForEdit()" class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 text-[11px] font-bold cursor-pointer transition">
+              📁 Upload Photo to Edit
+            </button>
+          </div>
+
+          <!-- ATTACHED IMAGE PREVIEW BAR -->
+          <div id="attachedImagePreviewBar" class="hidden mb-2 px-3 py-2 rounded-xl bg-purple-950/50 border border-purple-400/40 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img id="attachedImageThumb" src="" alt="Preview" class="w-10 h-10 rounded-lg object-cover border border-purple-400/50 shrink-0" />
+              <div class="truncate">
+                <div id="attachedImageName" class="text-xs font-bold text-purple-200 truncate">photo.png</div>
+                <div class="text-[10px] text-slate-400">Edit instruction likhein (e.g. "Neon cyberpunk glow", "B&W", "Add text BEAST")</div>
+              </div>
+            </div>
+            <button type="button" onclick="clearAttachedImage()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 text-xs font-bold cursor-pointer shrink-0">
+              ✕ Remove
+            </button>
+          </div>
+
+          <form onsubmit="handleSendMessage(event)" class="bg-[#0b1120] border border-cyan-500/30 focus-within:border-cyan-400 rounded-2xl p-3 shadow-2xl transition">
+            <input
+              type="text"
+              id="userInput"
+              placeholder="Message BEAST CHAT... (ya 'crackers' likhein)"
+              class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none mb-2.5 px-1"
+              required
+            />
+
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="openUpgradeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 text-xs font-medium transition cursor-pointer">
+                  + Packs
+                </button>
+
+                <button type="button" onclick="launchCrackersShow(10000)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-bold transition cursor-pointer" title="Burst Fireworks">
+                  🎆 Crackers
+                </button>
+
+                <button type="button" onclick="triggerPhotoUploadForEdit()" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-purple-500/30 text-purple-300 text-xs font-semibold transition cursor-pointer" title="Upload image to edit">
+                  🖼️ Edit Photo
+                </button>
+
+                <select id="modelSelector" onchange="syncModeFromDropdown()" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-cyan-300 text-xs font-medium focus:outline-none cursor-pointer">
+                  <option value="general">Beast Auto (Free)</option>
+                  <option value="image">Image Studio (Free)</option>
+                  <option value="study">Maths & Science (₹2)</option>
+                  <option value="pdf">Smart Beast PDF (₹10)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-xs md:text-sm flex items-center gap-1.5 shadow-md shadow-cyan-500/20 transition cursor-pointer">
+                <span>Send</span>
+                <span>➤</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="text-center text-[11px] text-slate-500 mt-2">
+            BEAST CHAT can make mistakes. Verify important information. | <span id="footerDate" class="text-slate-400">Thursday, December 3, 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIXED BOTTOM-RIGHT UPGRADE BUTTON -->
+      <button
+        onclick="openUpgradeModal()"
+        class="fixed bottom-4 right-4 z-40 upgrade-pulse flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-extrabold text-sm tracking-wide shadow-2xl hover:scale-105 active:scale-95 transition cursor-pointer"
+      >
+        <span>👑</span>
+        <span>Upgrade</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MULTI-STEP USER AUTH & PROFILE SETUP MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="bg-[#0b1120] border border-cyan-500/40 rounded-3xl max-w-md w-full p-6 md:p-7 relative shadow-2xl overflow-y-auto max-h-[92vh]">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold cursor-pointer">
+        ✕
+      </button>
+
+      <!-- STEP 1 -->
+      <div id="authStep1">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg shadow-cyan-500/30 mb-3">
+            ⚡
+          </div>
+          <h2 class="brand-font text-xl font-extrabold text-white tracking-wide">
+            WELCOME TO BEAST CHAT
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Step 1 of 2 • Apna sign-in method chunein
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <button onclick="startAuthFlow('Google')" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm flex items-center justify-center gap-3 shadow-md transition cursor-pointer">
+            <span>Continue with Google</span>
+          </button>
+
+          <button onclick="startAuthFlow('Apple')" class="w-full py-3.5 px-4 rounded-xl bg-black hover:bg-neutral-900 border border-slate-700 text-white font-bold text-sm flex items-center justify-center gap-3 shadow-md transition cursor-pointer">
+            <span>Continue with Apple</span>
+          </button>
+
+          <button onclick="startAuthFlow('Beast ID')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+            <span>⚡</span>
+            <span>Continue with Beast Login</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="authStep2" class="hidden">
+        <div class="flex items-center gap-2 mb-4">
+          <button type="button" onclick="backToStep1()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 cursor-pointer">
+            ← Back
+          </button>
+          <span id="selectedProviderTag" class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold">
+            Google Account Setup
+          </span>
+        </div>
+
+        <h3 class="text-lg font-extrabold text-white">Apne Baare Mein Batayein</h3>
+        <p class="text-xs text-slate-400 mb-4">Step 2 of 2 • Apna Avatar Face, Name, Class/Role aur City set karein</p>
+
+        <form onsubmit="completeUserProfile(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1.5">Apna Avatar Face Chunein</label>
+            <div class="flex items-center justify-between gap-2 bg-slate-950 p-2 rounded-xl border border-slate-800" id="avatarPicker">
+              <button type="button" onclick="selectAvatar('🦁', this)" class="avatar-opt w-10 h-10 rounded-xl bg-cyan-500/20 border-2 border-cyan-400 text-xl flex items-center justify-center cursor-pointer">🦁</button>
+              <button type="button" onclick="selectAvatar('🚀', this)" class="avatar-opt w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-xl flex items-center justify-center cursor-pointer">🚀</button>
+              <button type="button" onclick="selectAvatar('🎓', this)" class="avatar-opt w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-xl flex items-center justify-center cursor-pointer">🎓</button>
+              <button type="button" onclick="selectAvatar('🎧', this)" class="avatar-opt w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-xl flex items-center justify-center cursor-pointer">🎧</button>
+              <button type="button" onclick="selectAvatar('👑', this)" class="avatar-opt w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-xl flex items-center justify-center cursor-pointer">👑</button>
+              <button type="button" onclick="selectAvatar('🤖', this)" class="avatar-opt w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-xl flex items-center justify-center cursor-pointer">🤖</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Full Name</label>
+            <input type="text" id="setupFullName" placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" required />
+          </div>
+
+          <div>
+            <label id="setupEmailLabel" class="block text-[11px] font-semibold text-slate-300 mb-1">Google Email Address</label>
+            <input type="text" id="setupEmail" placeholder="aarav@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" required />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Aap Kya Karte Hain?</label>
+              <select id="setupRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400">
+                <option value="School Student (Class 1-10)">School (Class 1-10)</option>
+                <option value="Class 11-12 / JEE / NEET">Class 11-12 / Exam</option>
+                <option value="College Student">College Student</option>
+                <option value="Creator / Musician">Creator / Musician</option>
+                <option value="Developer / Pro">Developer / Pro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Your City</label>
+              <input type="text" id="setupCity" placeholder="e.g., Patna, Delhi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400" required />
+            </div>
+          </div>
+
+          <div id="beastPasswordGroup" class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Create Beast Password</label>
+            <input type="password" id="setupPassword" placeholder="Minimum 4 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition cursor-pointer mt-2">
+            Save Profile & Enter Beast Chat 🚀
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 3: PROFILE VIEW -->
+      <div id="authProfileView" class="hidden text-center space-y-4 py-2">
+        <div id="profileAvatarLarge" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-cyan-500/20 to-blue-600/20 border-2 border-cyan-400 flex items-center justify-center text-4xl shadow-lg">
+          🦁
+        </div>
+        <div>
+          <span id="profileProviderBadge" class="inline-block px-3 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold uppercase tracking-wider mb-1">
+            Google Account
+          </span>
+          <h3 id="profileDisplayName" class="text-xl font-extrabold text-white">User Name</h3>
+          <p id="profileDisplayEmail" class="text-xs text-slate-400">user@gmail.com</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-left bg-slate-950 p-3.5 rounded-2xl border border-slate-800 text-xs">
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase">Class / Role</span>
+            <strong id="profileDisplayRole" class="text-slate-200">Student</strong>
+          </div>
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase">City</span>
+            <strong id="profileDisplayCity" class="text-slate-200">India</strong>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="editExistingProfile()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs transition cursor-pointer">
+            ✏️ Edit Profile
+          </button>
+          <button onclick="logoutUser()" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/50 text-rose-300 font-bold text-xs transition cursor-pointer">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UPGRADE PRICING MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="upgradeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#0b1120] border border-amber-500/40 rounded-3xl max-w-2xl w-full p-6 md:p-8 relative shadow-2xl overflow-y-auto max-h-[92vh]">
+      <button onclick="closeUpgradeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-lg font-bold cursor-pointer">
+        ✕
+      </button>
+
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+          Beast Chat Upgrade Version
+        </span>
+        <h2 class="brand-font text-2xl md:text-3xl font-extrabold text-white">
+          Choose Your Beast Power
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-950/90 border border-slate-800 hover:border-amber-400/60 rounded-2xl p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">📚</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">All Classes</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Maths & Science</h3>
+            <p class="text-xs text-slate-400 mt-1">Class 1 to 12 step-by-step solutions, formulas aur concept teacher.</p>
+            <div class="my-4">
+              <span class="text-3xl font-extrabold text-amber-400">₹2</span>
+              <span class="text-xs text-slate-400"> / pack</span>
+            </div>
+          </div>
+          <button onclick="activatePlan('study', 'Maths & Science (All Classes) — ₹2')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+            Activate Pack
+          </button>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 hover:border-cyan-400/60 rounded-2xl p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">📄</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300">Notes & Docs</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Smart Beast PDF</h3>
+            <p class="text-xs text-slate-400 mt-1">Structured study notes, assignments aur printable PDF generation.</p>
+            <div class="my-4">
+              <span class="text-3xl font-extrabold text-cyan-400">₹10</span>
+              <span class="text-xs text-slate-400"> / pack</span>
+            </div>
+          </div>
+          <button onclick="activatePlan('pdf', 'Smart Beast PDF — ₹10')" class="w-full py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition cursor-pointer">
+            Activate Pack
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN PRINT AREA FOR PDF EXPORT -->
+  <div id="pdfPrintArea" class="hidden"></div>
+
+  <script>
+    // Live hone ke baad localhost ko apne Render backend URL se badal denge
+    const BACKEND_URL = 'http://localhost:5000/api/chat';
+
+    const STORAGE_KEYS = {
+      USER_PROFILE: 'beast_chat_user_profile'
+    };
+
+    let currentMode = 'general';
+    let currentModeLabel = 'General Chat';
+    let selectedAvatar = '🦁';
+    let selectedAuthProvider = 'Google';
+    let chatHistory = [];
+
+    // Image Studio State
+    let uploadedEditImageDataUrl = null;
+    let uploadedEditImageName = '';
+    const imageStoreRegistry = {};
+
+    // =====================================================================
+    // CRACKERS / FIREWORKS ENGINE (10-SECOND CELEBRATION SHOW)
+    // =====================================================================
+    let crackersAnimId = null;
+    let crackersLaunchTimer = null;
+    let crackersStopTimer = null;
+
+    function launchCrackersShow(durationMs = 10000) {
+      const canvas = document.getElementById('crackersCanvas');
+      if (!canvas) return;
+
+      if (crackersAnimId) cancelAnimationFrame(crackersAnimId);
+      if (crackersLaunchTimer) clearInterval(crackersLaunchTimer);
+      if (crackersStopTimer) clearTimeout(crackersStopTimer);
+
+      canvas.classList.remove('hidden');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+
+      let particles = [];
+      let rockets = [];
+      let isSpawning = true;
+
+      const palette = ['#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#00f5d4', '#38bdf8', '#a855f7', '#ff2d55', '#ffffff'];
+
+      function explode(x, y) {
+        const count = 80;
+        const primaryColor = palette[Math.floor(Math.random() * palette.length)];
+        const secondaryColor = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.15);
+          const speed = Math.random() * 6.5 + 1.8;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: i % 2 === 0 ? primaryColor : secondaryColor,
+            size: Math.random() * 2.5 + 1.5,
+            decay: Math.random() * 0.015 + 0.011
+          });
+        }
+      }
+
+      function spawnRocket() {
+        const startX = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+        const targetY = Math.random() * (canvas.height * 0.45) + canvas.height * 0.1;
+        rockets.push({
+          x: startX,
+          y: canvas.height,
+          targetY,
+          vy: -(Math.random() * 4 + 9),
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+
+      explode(canvas.width * 0.25, canvas.height * 0.28);
+      explode(canvas.width * 0.5, canvas.height * 0.22);
+      explode(canvas.width * 0.75, canvas.height * 0.28);
+
+      crackersLaunchTimer = setInterval(() => {
+        if (!isSpawning) return;
+        spawnRocket();
+        if (Math.random() > 0.45) spawnRocket();
+      }, 380);
+
+      function renderLoop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = r.color;
+          ctx.fill();
+
+          if (r.y <= r.targetY) {
+            explode(r.x, r.y);
+            rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.065;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        if (isSpawning || rockets.length > 0 || particles.length > 0) {
+          crackersAnimId = requestAnimationFrame(renderLoop);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.add('hidden');
+        }
+      }
+
+      renderLoop();
+
+      crackersStopTimer = setTimeout(() => {
+        isSpawning = false;
+        clearInterval(crackersLaunchTimer);
+      }, durationMs);
+    }
+
+    const modeSystemPrompts = {
+      general: 'You are BEAST CHAT, a smart, fast, and helpful AI assistant created by Founder Manshu Kumar. Reply clearly in Hinglish or English matching the user.',
+      study: 'You are BEAST CHAT Maths & Science Teacher for all classes. Explain step-by-step with clear formulas and examples.',
+      pdf: 'You are BEAST CHAT Smart PDF Generator. Create clean, well-structured headings, bullet points, and exam notes ready for PDF export.',
+      coding: 'You are BEAST CHAT Coding Assistant. Provide clean, working code with short explanations.',
+      gaming: 'You are BEAST CHAT Gaming Hub. Share practical strategies, sensitivity tips, and loadout advice.',
+      image: 'You are BEAST CHAT Image Studio. Write rich, detailed visual prompts and creative art concepts.'
+    };
+
+    // Real-Time Watch & Date
+    function updateClock() {
+      const now = new Date();
+      const clockEl = document.getElementById('liveClock');
+      const dateEl = document.getElementById('liveDate');
+      const footerDateEl = document.getElementById('footerDate');
+
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString('en-US', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        });
+      }
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-GB', {
+          weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+        });
+      }
+      if (footerDateEl) {
+        footerDateEl.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        });
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function selectTool(mode, label) {
+      currentMode = mode;
+      currentModeLabel = label;
+      document.getElementById('headerModeTitle').textContent = label;
+
+      const selector = document.getElementById('modelSelector');
+      if (['general', 'image', 'study', 'pdf'].includes(mode)) {
+        selector.value = mode;
+      }
+
+      const imgControls = document.getElementById('imageStudioControls');
+      const userInput = document.getElementById('userInput');
+      if (mode === 'image') {
+        imgControls.classList.remove('hidden');
+        userInput.placeholder = uploadedEditImageDataUrl
+          ? 'Is photo mein kya edit karna hai? (e.g., Neon glow, B&W, Add text...)'
+          : 'Kaisi AI image banani hai? Describe karein (ya photo upload karke edit karein)...';
+      } else {
+        imgControls.classList.add('hidden');
+        userInput.placeholder = "Message BEAST CHAT... (ya 'crackers' likhein)";
+      }
+
+      document.querySelectorAll('.tool-nav').forEach(btn => {
+        btn.className = 'tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-slate-800/70 border border-transparent transition cursor-pointer';
+      });
+
+      const activeNav = document.getElementById('nav-' + mode);
+      if (activeNav) {
+        activeNav.className = 'tool-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 transition cursor-pointer';
+      }
+
+      if (window.innerWidth < 768) {
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar.classList.contains('-translate-x-full')) toggleSidebar();
+      }
+    }
+
+    function syncModeFromDropdown() {
+      const val = document.getElementById('modelSelector').value;
+      const labels = {
+        general: 'General Chat',
+        image: 'Image Studio (Gen & Edit AI)',
+        study: 'Maths & Science (All Classes)',
+        pdf: 'Smart Beast PDF'
+      };
+      selectTool(val, labels[val] || 'General Chat');
+    }
+
+    function resetChat() {
+      chatHistory = [];
+      clearAttachedImage();
+      const container = document.getElementById('messagesContainer');
+      const hero = document.getElementById('heroSection');
+      container.innerHTML = '';
+      container.classList.add('hidden');
+      hero.classList.remove('hidden');
+    }
+
+    function quickPrompt(mode, promptText) {
+      const titles = {
+        general: 'General Chat',
+        study: 'Maths & Science (All Classes)',
+        pdf: 'Smart Beast PDF',
+        coding: 'Coding Assistant',
+        gaming: 'Gaming Hub & Strategy',
+        image: 'Image Studio (Gen & Edit AI)'
+      };
+      selectTool(mode, titles[mode] || 'General Chat');
+      document.getElementById('userInput').value = promptText;
+      document.getElementById('userInput').focus();
+    }
+
+    // =====================================================================
+    // IMAGE STUDIO: UPLOAD, AI GENERATION & SMART CANVAS AI EDITING
+    // =====================================================================
+    function triggerPhotoUploadForEdit() {
+      const input = document.getElementById('imageUploadInput');
+      if (input) input.click();
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        setAttachedImageForEdit(reader.result, file.name);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function setAttachedImageForEdit(dataUrl, name = 'beast-image.png') {
+      uploadedEditImageDataUrl = dataUrl;
+      uploadedEditImageName = name;
+
+      selectTool('image', 'Image Studio (Gen & Edit AI)');
+      const bar = document.getElementById('attachedImagePreviewBar');
+      const thumb = document.getElementById('attachedImageThumb');
+      const nameEl = document.getElementById('attachedImageName');
+      const inputEl = document.getElementById('userInput');
+
+      if (thumb) thumb.src = dataUrl;
+      if (nameEl) nameEl.textContent = '🖼️ Editing: ' + name;
+      if (bar) bar.classList.remove('hidden');
+      if (inputEl) {
+        inputEl.placeholder = 'Is photo mein kya edit karna hai? (e.g., Neon cyber glow, B&W, Golden HDR, Add text...)';
+        inputEl.focus();
+      }
+    }
+
+    function clearAttachedImage() {
+      uploadedEditImageDataUrl = null;
+      uploadedEditImageName = '';
+      const bar = document.getElementById('attachedImagePreviewBar');
+      const inputEl = document.getElementById('userInput');
+      if (bar) bar.classList.add('hidden');
+      if (inputEl && currentMode === 'image') {
+        inputEl.placeholder = 'Kaisi AI image banani hai? Describe karein (ya photo upload karke edit karein)...';
+      }
+    }
+
+    function editStoredImage(imgId) {
+      const record = imageStoreRegistry[imgId];
+      if (!record) return;
+      setAttachedImageForEdit(record.currentUrl, record.label || 'ai-generated.png');
+    }
+
+    function downloadStoredImage(imgId) {
+      const record = imageStoreRegistry[imgId];
+      if (!record) return;
+      const link = document.createElement('a');
+      link.href = record.currentUrl;
+      link.download = (record.label || 'beast-ai-image').replace(/[^a-z0-9_-]/gi, '_') + '.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Backend proxy se prompt enhance karega (bina frontend mein API key dikhaye)
+    async function enhancePromptWithBackend(rawPrompt) {
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: [
+              {
+                role: 'system',
+                content: 'Convert the user image request (which may be in Hindi/Hinglish or English) into a vivid, detailed English image generation prompt (max 35 words). Reply ONLY with the English prompt, nothing else.'
+              },
+              { role: 'user', content: rawPrompt }
+            ]
+          })
+        });
+        if (!res.ok) return rawPrompt;
+        const data = await res.json();
+        const enhanced = data?.reply?.trim();
+        return enhanced && enhanced.length > 3 ? enhanced : rawPrompt;
+      } catch {
+        return rawPrompt;
+      }
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = (err) => reject(err);
+        img.src = src;
+      });
+    }
+
+    function createFallbackArtCanvas(promptText, width, height) {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, '#061326');
+      grad.addColorStop(0.5, '#0e3a5f');
+      grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, Math.min(width, height) * 0.28, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 26px Orbitron, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BEAST IMAGE STUDIO', width / 2, height / 2 - 14);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '16px sans-serif';
+      const shortPrompt = promptText.length > 48 ? promptText.slice(0, 48) + '...' : promptText;
+      ctx.fillText(shortPrompt, width / 2, height / 2 + 22);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function applyCanvasImageEdit(sourceDataUrl, instruction) {
+      const img = await loadImageElement(sourceDataUrl);
+      const canvas = document.createElement('canvas');
+      const maxDim = 1024;
+      let w = img.naturalWidth || img.width || 768;
+      let h = img.naturalHeight || img.height || 768;
+      if (w > maxDim || h > maxDim) {
+        const scale = maxDim / Math.max(w, h);
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      const cmd = instruction.toLowerCase();
+      let filterParts = [];
+      let overlayColor = null;
+      let overlayBlend = 'screen';
+      let addNeonBorder = false;
+      let addVignette = false;
+
+      if (cmd.includes('bw') || cmd.includes('b&w') || cmd.includes('black') || cmd.includes('white') || cmd.includes('grayscale') || cmd.includes('noir')) {
+        filterParts.push('grayscale(100%) contrast(135%) brightness(104%)');
+        addVignette = true;
+      } else if (cmd.includes('neon') || cmd.includes('cyber') || cmd.includes('glow') || cmd.includes('futuristic')) {
+        filterParts.push('contrast(130%) saturate(165%) brightness(106%)');
+        overlayColor = 'rgba(6, 182, 212, 0.24)';
+        overlayBlend = 'screen';
+        addNeonBorder = true;
+        addVignette = true;
+      } else if (cmd.includes('vintage') || cmd.includes('retro') || cmd.includes('old') || cmd.includes('sepia')) {
+        filterParts.push('sepia(72%) contrast(112%) brightness(98%) saturate(120%)');
+        addVignette = true;
+      } else if (cmd.includes('warm') || cmd.includes('sunset') || cmd.includes('gold') || cmd.includes('fire')) {
+        filterParts.push('saturate(155%) contrast(116%) brightness(108%) sepia(22%)');
+        overlayColor = 'rgba(245, 158, 11, 0.2)';
+        overlayBlend = 'overlay';
+      } else if (cmd.includes('cold') || cmd.includes('cool') || cmd.includes('ice') || cmd.includes('blue') || cmd.includes('night')) {
+        filterParts.push('contrast(120%) brightness(94%) saturate(125%) hue-rotate(15deg)');
+        overlayColor = 'rgba(14, 165, 233, 0.24)';
+        overlayBlend = 'multiply';
+        addVignette = true;
+      } else if (cmd.includes('invert') || cmd.includes('negative') || cmd.includes('trippy')) {
+        filterParts.push('invert(100%) saturate(140%)');
+      } else if (cmd.includes('blur') || cmd.includes('soft') || cmd.includes('dream')) {
+        filterParts.push('blur(3px) brightness(108%) saturate(130%)');
+      } else if (cmd.includes('dark') || cmd.includes('horror') || cmd.includes('moody')) {
+        filterParts.push('contrast(145%) brightness(78%) saturate(85%)');
+        addVignette = true;
+      } else if (cmd.includes('cinematic') || cmd.includes('movie') || cmd.includes('hdr') || cmd.includes('enhance') || cmd.includes('bright')) {
+        filterParts.push('contrast(126%) saturate(138%) brightness(108%)');
+        addVignette = true;
+      } else {
+        filterParts.push('contrast(122%) saturate(132%) brightness(106%)');
+        addVignette = true;
+      }
+
+      ctx.filter = filterParts.join(' ');
+      ctx.drawImage(img, 0, 0, w, h);
+      ctx.filter = 'none';
+
+      if (overlayColor) {
+        ctx.save();
+        ctx.globalCompositeOperation = overlayBlend;
+        ctx.fillStyle = overlayColor;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      if (addVignette) {
+        const vig = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.48)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      if (addNeonBorder) {
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = Math.max(6, Math.round(w * 0.012));
+        ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
+      }
+
+      const textMatch = instruction.match(/(?:text|likho|write|caption)\s*[:\-]?\s*["']?([^"']+)["']?/i);
+      if (textMatch && textMatch[1]) {
+        const caption = textMatch[1].trim().toUpperCase();
+        const fontSize = Math.max(22, Math.round(w * 0.055));
+        ctx.font = `900 ${fontSize}px Orbitron, Plus Jakarta Sans, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+        ctx.fillRect(0, h - fontSize * 1.9, w, fontSize * 1.9);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(caption, w / 2, h - fontSize * 0.65);
+      }
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function reapplyPresetOnImage(imgId, presetInstruction) {
+      const record = imageStoreRegistry[imgId];
+      if (!record) return;
+      const baseSrc = record.originalUrl || record.currentUrl;
+      const newUrl = presetInstruction === 'original'
+        ? baseSrc
+        : await applyCanvasImageEdit(baseSrc, presetInstruction);
+      record.currentUrl = newUrl;
+
+      const imgEl = document.getElementById('rendered-' + imgId);
+      if (imgEl) imgEl.src = newUrl;
+    }
+
+    function appendImageResultMessage(imgId, imageUrl, titleText, subtitleText, isEdited = false) {
+      showChatStage();
+      const container = document.getElementById('messagesContainer');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-3';
+
+      const filterPresetsHtml = isEdited ? `
+        <div class="flex flex-wrap gap-1.5 mt-2.5 pt-2.5 border-t border-slate-800">
+          <span class="text-[10px] text-slate-400 self-center mr-1">Quick Filters:</span>
+          <button onclick="reapplyPresetOnImage('${imgId}', 'neon cyber glow')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-[10px] font-bold cursor-pointer transition">⚡ Neon</button>
+          <button onclick="reapplyPresetOnImage('${imgId}', 'cinematic hdr')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-amber-300 text-[10px] font-bold cursor-pointer transition">🎬 Cinematic</button>
+          <button onclick="reapplyPresetOnImage('${imgId}', 'bw noir')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold cursor-pointer transition">🖤 B&W</button>
+          <button onclick="reapplyPresetOnImage('${imgId}', 'golden sunset warm')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-orange-500/20 text-orange-300 text-[10px] font-bold cursor-pointer transition">☀️ Golden</button>
+          <button onclick="reapplyPresetOnImage('${imgId}', 'vintage retro')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-purple-500/20 text-purple-300 text-[10px] font-bold cursor-pointer transition">🎞️ Retro</button>
+          <button onclick="reapplyPresetOnImage('${imgId}', 'original')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-rose-300 text-[10px] font-bold cursor-pointer transition">🔄 Original</button>
+        </div>
+      ` : '';
+
+      wrapper.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-slate-800 border border-cyan-500/40 flex items-center justify-center text-xs font-extrabold text-cyan-300 shrink-0 mt-0.5">
+          🎨
+        </div>
+        <div class="flex-1 bg-slate-900/90 border border-cyan-500/30 rounded-2xl rounded-tl-sm p-3.5 text-sm text-slate-100 shadow-xl">
+          <div class="text-xs font-bold text-cyan-300 mb-1">${escapeHtml(titleText)}</div>
+          <div class="text-[11px] text-slate-400 mb-2.5">${escapeHtml(subtitleText)}</div>
+          <div class="rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 flex justify-center">
+            <img id="rendered-${imgId}" src="${imageUrl}" alt="Beast AI Output" class="max-h-96 w-auto object-contain" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-3">
+            <button onclick="downloadStoredImage('${imgId}')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-xs cursor-pointer transition">
+              ⬇️ Download PNG
+            </button>
+            <button onclick="editStoredImage('${imgId}')" class="px-3.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/50 text-purple-200 font-bold text-xs cursor-pointer transition">
+              ✏️ Edit This Image
+            </button>
+          </div>
+          ${filterPresetsHtml}
+        </div>
+      `;
+
+      container.appendChild(wrapper);
+      const scrollArea = document.getElementById('chatScrollArea');
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+    }
+
+    // Upgrade Modal
+    function openUpgradeModal() {
+      const modal = document.getElementById('upgradeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUpgradeModal() {
+      const modal = document.getElementById('upgradeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function activatePlan(mode, planName) {
+      closeUpgradeModal();
+      const labels = {
+        study: 'Maths & Science (All Classes)',
+        pdf: 'Smart Beast PDF'
+      };
+      selectTool(mode, labels[mode] || 'General Chat');
+      showChatStage();
+      appendMessage('assistant', '👑 **' + escapeHtml(planName) + '** activate ho gaya hai. Apna topic likhein!');
+    }
+
+    // Auth & Profile Modal
+    function openAuthModal() {
+      const modal = document.getElementById('authModal');
+      const profile = getSavedProfile();
+
+      document.getElementById('authStep1').classList.add('hidden');
+      document.getElementById('authStep2').classList.add('hidden');
+      document.getElementById('authProfileView').classList.add('hidden');
+
+      if (profile) {
+        document.getElementById('profileAvatarLarge').textContent = profile.avatar || '🦁';
+        document.getElementById('profileProviderBadge').textContent = (profile.provider || 'Beast') + ' Account';
+        document.getElementById('profileDisplayName').textContent = profile.name;
+        document.getElementById('profileDisplayEmail').textContent = profile.email;
+        document.getElementById('profileDisplayRole').textContent = profile.role;
+        document.getElementById('profileDisplayCity').textContent = profile.city;
+        document.getElementById('authProfileView').classList.remove('hidden');
+      } else {
+        document.getElementById('authStep1').classList.remove('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function startAuthFlow(provider) {
+      selectedAuthProvider = provider;
+      document.getElementById('authStep1').classList.add('hidden');
+      document.getElementById('authStep2').classList.remove('hidden');
+      document.getElementById('selectedProviderTag').textContent = provider + ' Account Setup';
+
+      const emailLabel = document.getElementById('setupEmailLabel');
+      const emailInput = document.getElementById('setupEmail');
+      const passGroup = document.getElementById('beastPasswordGroup');
+
+      if (provider === 'Google') {
+        emailLabel.textContent = 'Google Email Address';
+        emailInput.placeholder = 'yourname@gmail.com';
+        passGroup.classList.add('hidden');
+      } else if (provider === 'Apple') {
+        emailLabel.textContent = 'Apple ID Email';
+        emailInput.placeholder = 'yourname@icloud.com';
+        passGroup.classList.add('hidden');
+      } else {
+        emailLabel.textContent = 'Beast Username / Email / Mobile';
+        emailInput.placeholder = 'beast_user or email@example.com';
+        passGroup.classList.remove('hidden');
+      }
+    }
+
+    function backToStep1() {
+      document.getElementById('authStep2').classList.add('hidden');
+      document.getElementById('authStep1').classList.remove('hidden');
+    }
+
+    function selectAvatar(emoji, btnEl) {
+      selectedAvatar = emoji;
+      document.querySelectorAll('.avatar-opt').forEach(btn => {
+        btn.className = 'avatar-opt w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-xl flex items-center justify-center cursor-pointer';
+      });
+      btnEl.className = 'avatar-opt w-10 h-10 rounded-xl bg-cyan-500/20 border-2 border-cyan-400 text-xl flex items-center justify-center cursor-pointer';
+    }
+
+    function completeUserProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('setupFullName').value.trim();
+      const email = document.getElementById('setupEmail').value.trim();
+      const role = document.getElementById('setupRole').value;
+      const city = document.getElementById('setupCity').value.trim();
+
+      if (!name || !email || !city) return;
+
+      const profileData = {
+        provider: selectedAuthProvider,
+        avatar: selectedAvatar,
+        name,
+        email,
+        role,
+        city
+      };
+
+      localStorage.setItem(STORAGE_KEYS.USER_PROFILE, JSON.stringify(profileData));
+      renderUserProfileUI();
+      closeAuthModal();
+    }
+
+    function editExistingProfile() {
+      const profile = getSavedProfile();
+      document.getElementById('authProfileView').classList.add('hidden');
+      startAuthFlow(profile?.provider || 'Google');
+      if (profile) {
+        document.getElementById('setupFullName').value = profile.name || '';
+        document.getElementById('setupEmail').value = profile.email || '';
+        document.getElementById('setupRole').value = profile.role || 'School Student (Class 1-10)';
+        document.getElementById('setupCity').value = profile.city || '';
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(STORAGE_KEYS.USER_PROFILE);
+      renderUserProfileUI();
+      closeAuthModal();
+    }
+
+    function getSavedProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.USER_PROFILE));
+      } catch {
+        return null;
+      }
+    }
+
+    function renderUserProfileUI() {
+      const profile = getSavedProfile();
+      const topBtnText = document.getElementById('topLoginText');
+      const topAvatar = document.getElementById('topLoginAvatar');
+      const sidebarName = document.getElementById('sidebarUserName');
+      const sidebarSub = document.getElementById('sidebarUserSub');
+      const sidebarAvatar = document.getElementById('sidebarAvatar');
+      const sidebarAuthTag = document.getElementById('sidebarAuthTag');
+      const welcomeText = document.getElementById('heroWelcomeText');
+
+      if (profile) {
+        topBtnText.textContent = profile.name.split(' ')[0];
+        topAvatar.textContent = profile.avatar || '🦁';
+        sidebarName.textContent = profile.name;
+        sidebarSub.textContent = profile.role;
+        sidebarAvatar.textContent = profile.avatar || '🦁';
+        sidebarAuthTag.textContent = 'Profile';
+        welcomeText.innerHTML = `👋 <strong class="text-cyan-300">Swagat hai, ${escapeHtml(profile.name)}!</strong> (${escapeHtml(profile.role)} • ${escapeHtml(profile.city)}) — Aaj kya banayein?`;
+      } else {
+        topBtnText.textContent = 'Sign In';
+        topAvatar.textContent = '🔐';
+        sidebarName.textContent = 'Guest User';
+        sidebarSub.textContent = 'Click to Sign In';
+        sidebarAvatar.textContent = '👤';
+        sidebarAuthTag.textContent = 'Login';
+        welcomeText.innerHTML = '👋 <strong class="text-cyan-300">Namaste! Main BEAST CHAT AI hoon.</strong> Apni class, role aur profile setup karke personalized AI experience paayein.';
+      }
+    }
+
+    // Chat & API Call
+    function showChatStage() {
+      document.getElementById('heroSection').classList.add('hidden');
+      const container = document.getElementById('messagesContainer');
+      container.classList.remove('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatAiText(raw) {
+      return escapeHtml(raw)
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-cyan-200 font-bold">$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 text-xs">$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function appendMessage(role, content, isLoading = false, previewImgUrl = null) {
+      showChatStage();
+      const container = document.getElementById('messagesContainer');
+      const msgId = 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+
+      const wrapper = document.createElement('div');
+      wrapper.id = msgId;
+
+      if (role === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `
+          <div class="max-w-[82%] px-4 py-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-semibold text-sm shadow-lg space-y-2">
+            ${previewImgUrl ? `<img src="${previewImgUrl}" alt="Uploaded" class="max-h-40 rounded-xl border border-slate-900/30 object-cover" />` : ''}
+            <div>${escapeHtml(content)}</div>
+          </div>
+        `;
+      } else {
+        const showPdfBtn = !isLoading && currentMode === 'pdf';
+        wrapper.className = 'flex items-start gap-3';
+        wrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-slate-800 border border-cyan-500/40 flex items-center justify-center text-xs font-extrabold text-cyan-300 shrink-0 mt-0.5">
+            B
+          </div>
+          <div class="flex-1 bg-slate-900/90 border border-cyan-500/20 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-100 leading-relaxed shadow">
+            <div class="ai-body">${isLoading ? '<span class="text-cyan-300 animate-pulse">⚡ BEAST CHAT soch raha hai...</span>' : formatAiText(content)}</div>
+            ${showPdfBtn ? `
+              <button onclick="exportPdfFromElement('${msgId}')" class="mt-3 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-bold cursor-pointer transition">
+                📄 Download / Print PDF
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      container.appendChild(wrapper);
+      const scrollArea = document.getElementById('chatScrollArea');
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+      return msgId;
+    }
+
+    function updateMessageContent(msgId, text) {
+      const el = document.getElementById(msgId);
+      if (!el) return;
+      const bodyEl = el.querySelector('.ai-body');
+      if (bodyEl) {
+        bodyEl.innerHTML = formatAiText(text);
+      }
+      if (currentMode === 'pdf' && !el.querySelector('button')) {
+        const box = el.querySelector('.flex-1');
+        const btn = document.createElement('button');
+        btn.className = 'mt-3 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-bold cursor-pointer transition';
+        btn.textContent = '📄 Download / Print PDF';
+        btn.onclick = () => exportPdfFromElement(msgId);
+        box.appendChild(btn);
+      }
+      const scrollArea = document.getElementById('chatScrollArea');
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+    }
+
+    function exportPdfFromElement(msgId) {
+      const el = document.getElementById(msgId);
+      const bodyHtml = el?.querySelector('.ai-body')?.innerHTML || '';
+      const printArea = document.getElementById('pdfPrintArea');
+      printArea.innerHTML = `
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:8px;">BEAST CHAT — Smart Notes</h1>
+        <p style="font-size:12px;color:#444;margin-bottom:16px;">Founder: Manshu Kumar | Mode: ${escapeHtml(currentModeLabel)}</p>
+        <hr style="margin-bottom:16px;" />
+        <div style="font-size:14px;line-height:1.6;">${bodyHtml}</div>
+      `;
+      printArea.classList.remove('hidden');
+      window.print();
+      setTimeout(() => printArea.classList.add('hidden'), 500);
+    }
+
+    async function handleSendMessage(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('userInput');
+      const userText = inputEl.value.trim();
+      if (!userText) return;
+
+      const lowerCmd = userText.toLowerCase();
+      if (lowerCmd === 'crackers' || lowerCmd === 'fireworks' || lowerCmd === 'patakhe' || lowerCmd.includes('burst crackers')) {
+        inputEl.value = '';
+        appendMessage('user', userText);
+        launchCrackersShow(10000);
+        appendMessage('assistant', '🎆 **Happy New Year 2027!** Aapke BEAST CHAT screen par 10 seconds ka Crackers Show shuru ho gaya hai!');
+        return;
+      }
+
+      // ===================================================================
+      // IMAGE STUDIO MODE
+      // ===================================================================
+      if (currentMode === 'image') {
+        const sourceImg = uploadedEditImageDataUrl;
+        const sourceLabel = uploadedEditImageName || 'beast-edit.png';
+
+        inputEl.value = '';
+        appendMessage('user', userText, false, sourceImg);
+
+        if (sourceImg) {
+          clearAttachedImage();
+          const loadingId = appendMessage('assistant', '', true);
+          const loadingEl = document.getElementById(loadingId)?.querySelector('.ai-body');
+          if (loadingEl) {
+            loadingEl.innerHTML = '<span class="text-purple-300 animate-pulse">✏️ BEAST Image Editor aapki photo edit kar raha hai...</span>';
+          }
+
+          try {
+            const editedDataUrl = await applyCanvasImageEdit(sourceImg, userText);
+            document.getElementById(loadingId)?.remove();
+
+            const imgId = 'img-' + Date.now();
+            imageStoreRegistry[imgId] = {
+              originalUrl: sourceImg,
+              currentUrl: editedDataUrl,
+              label: 'edited-' + sourceLabel
+            };
+
+            appendImageResultMessage(
+              imgId,
+              editedDataUrl,
+              '✨ Image Edited Successfully!',
+              'Edit Applied: "' + userText + '"',
+              true
+            );
+          } catch (err) {
+            updateMessageContent(loadingId, '❌ Image edit karne mein dikkat aayi: ' + (err.message || 'Unknown error'));
+          }
+          return;
+        }
+
+        const loadingId = appendMessage('assistant', '', true);
+        const loadingEl = document.getElementById(loadingId)?.querySelector('.ai-body');
+        if (loadingEl) {
+          loadingEl.innerHTML = '<span class="text-cyan-300 animate-pulse">🎨 BEAST Image Studio aapki AI image generate kar raha hai...</span>';
+        }
+
+        const ratio = document.getElementById('imageAspectRatio')?.value || '1:1';
+        const stylePreset = document.getElementById('imageStylePreset')?.value || 'ultra detailed, realistic 4k masterpiece';
+        const dimensions = {
+          '1:1': { w: 768, h: 768 },
+          '16:9': { w: 960, h: 540 },
+          '9:16': { w: 540, h: 960 }
+        }[ratio] || { w: 768, h: 768 };
+
+        const enhancedBase = await enhancePromptWithBackend(userText);
+        const fullPrompt = `${enhancedBase}, ${stylePreset}`;
+        const seed = Math.floor(Math.random() * 999999);
+        const genUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${dimensions.w}&height=${dimensions.h}&seed=${seed}&nologo=true`;
+
+        let finalImageUrl = genUrl;
+        try {
+          await loadImageElement(genUrl);
+        } catch {
+          finalImageUrl = createFallbackArtCanvas(userText, dimensions.w, dimensions.h);
+        }
+
+        document.getElementById(loadingId)?.remove();
+        const imgId = 'img-' + Date.now();
+        imageStoreRegistry[imgId] = {
+          originalUrl: finalImageUrl,
+          currentUrl: finalImageUrl,
+          label: 'beast-ai-' + seed + '.png'
+        };
+
+        appendImageResultMessage(
+          imgId,
+          finalImageUrl,
+          '🎨 AI Image Generated!',
+          `Prompt: "${userText}" (${ratio})`,
+          false
+        );
+        return;
+      }
+
+      // ===================================================================
+      // STANDARD CHAT / STUDY / PDF / CODING / GAMING MODES (SAFE BACKEND)
+      // ===================================================================
+      inputEl.value = '';
+      appendMessage('user', userText);
+
+      const loadingId = appendMessage('assistant', '', true);
+      const profile = getSavedProfile();
+      const profileContext = profile
+        ? ` User profile: Name=${profile.name}, Role=${profile.role}, City=${profile.city}.`
+        : '';
+
+      const systemMsg = (modeSystemPrompts[currentMode] || modeSystemPrompts.general) + profileContext;
+
+      const messagesPayload = [
+        { role: 'system', content: systemMsg },
+        ...chatHistory.slice(-8),
+        { role: 'user', content: userText }
+      ];
+
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: messagesPayload
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(data?.error || ('HTTP Status ' + res.status));
+        }
+
+        const reply = data?.reply?.trim();
+        if (!reply) {
+          throw new Error('Backend se khali response aaya.');
+        }
+
+        chatHistory.push({ role: 'user', content: userText });
+        chatHistory.push({ role: 'assistant', content: reply });
+        updateMessageContent(loadingId, reply);
+      } catch (err) {
+        console.error('Beast Chat Backend Error:', err);
+        updateMessageContent(
+          loadingId,
+          '❌ **Server Error:** ' + (err.message || 'Backend server se connect nahi ho paya.')
+        );
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('crackersCanvas');
+      if (canvas && !canvas.classList.contains('hidden')) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // Init
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderUserProfileUI();
+  </script>
+</body>
+</html>
